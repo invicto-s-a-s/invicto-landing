@@ -8,7 +8,8 @@ import { abrirEnLaApp, irALaTienda } from "@/lib/abrir-la-app";
  * el perfil), como Facebook cuando no tienes la app: ves la publicación, y para
  * ir más allá te invita a descargarla.
  */
-export default function InvitarALaApp({ autor, postId, onCerrar }: { autor: string; postId: number; onCerrar: () => void }) {
+/** `destino`: lo que abre la app si está instalada, `p/<id>` o `u/<id>`. */
+export default function InvitarALaApp({ autor, destino, onCerrar }: { autor: string; destino: string; onCerrar: () => void }) {
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => { if (e.key === "Escape") onCerrar(); };
     document.addEventListener("keydown", tecla);
@@ -32,7 +33,7 @@ export default function InvitarALaApp({ autor, postId, onCerrar }: { autor: stri
           <button type="button" onClick={irALaTienda} className="h-12 rounded-xl bg-[#C4F750] text-[15px] font-bold text-[#1D1B20]">
             Descargar INVICTO
           </button>
-          <button type="button" onClick={() => abrirEnLaApp(`p/${postId}`)} className="h-11 rounded-xl border border-white/15 text-sm font-semibold text-white">
+          <button type="button" onClick={() => abrirEnLaApp(destino)} className="h-11 rounded-xl border border-white/15 text-sm font-semibold text-white">
             Ya la tengo: abrir en la app
           </button>
         </div>

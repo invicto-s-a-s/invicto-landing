@@ -15,8 +15,10 @@ const conPlural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? 
  * mandan algo al Facebook y tú no tienes Facebook».
  */
 export default function Publicacion({ post, autor, fecha }: { post: PublicPost; autor: string; fecha: string }) {
-  const [invitar, setInvitar] = useState(false);
-  const abrir = () => setInvitar(true);
+  // Lo que se abre en la app si la tiene: la publicación, o el perfil del autor
+  // desde «Ver su perfil» (antes los dos llevaban a la publicación).
+  const [invitar, setInvitar] = useState<string | null>(null);
+  const abrir = () => setInvitar(`p/${post.id}`);
 
   return (
     <>
@@ -79,12 +81,12 @@ export default function Publicacion({ post, autor, fecha }: { post: PublicPost; 
         <p className="mt-1 text-sm leading-relaxed text-white/70">
           En INVICTO están sus jugadas, sus estadísticas y su perfil completo. La app es gratis.
         </p>
-        <button type="button" onClick={abrir} className="mt-4 h-11 w-full rounded-xl bg-[#C4F750] text-sm font-bold text-[#1D1B20]">
+        <button type="button" onClick={() => setInvitar(`u/${post.user.id}`)} className="mt-4 h-11 w-full rounded-xl bg-[#C4F750] text-sm font-bold text-[#1D1B20]">
           Ver su perfil en INVICTO
         </button>
       </section>
 
-      {invitar && <InvitarALaApp autor={autor} postId={post.id} onCerrar={() => setInvitar(false)} />}
+      {invitar && <InvitarALaApp autor={autor} destino={invitar} onCerrar={() => setInvitar(null)} />}
     </>
   );
 }
